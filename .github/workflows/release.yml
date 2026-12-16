@@ -15,6 +15,9 @@ on:
 env:
   package_name: snowplow-web
 
+permissions:
+  contents: read
+
 jobs:
   version_check:
     runs-on: ubuntu-latest
@@ -56,6 +59,8 @@ jobs:
         echo "new_version=yes" >> $GITHUB_OUTPUT
 
   tagging:
+    permissions:
+      contents: write
     if: ${{ needs.version_check.outputs.new_version == 'yes' }}
     needs: ['version_check']
     runs-on: ubuntu-latest
@@ -90,6 +95,8 @@ jobs:
 
 
   release:
+    permissions:
+      contents: write
     if: ${{ needs.version_check.outputs.new_version == 'yes' }}
     needs: ["version_check", "tagging"]
     runs-on: ubuntu-latest

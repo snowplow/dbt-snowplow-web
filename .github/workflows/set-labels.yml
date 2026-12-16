@@ -8,8 +8,14 @@ on:
       - '.github/labels.yml'
       - '.github/workflows/labels.yml'
 
+permissions:
+  contents: read
+
 jobs:
   labeler:
+    permissions:
+      contents: read
+      issues: write
     runs-on: ubuntu-latest
     steps:
       -
