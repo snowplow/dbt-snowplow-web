@@ -9,8 +9,14 @@ on:
     # Schedule for 08:00 every day
     - cron: '0 8 * * *'
 
+permissions:
+  contents: read
+
 jobs:
   noResponse:
+    permissions:
+      contents: read
+      issues: write
     runs-on: ubuntu-latest
     steps:
       - uses: lee-dohm/no-response@v0.5.0

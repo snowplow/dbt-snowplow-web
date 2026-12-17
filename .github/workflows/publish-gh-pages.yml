@@ -54,8 +54,13 @@ env:
   # DATABRICKS_TEST_TOKEN: ${{ secrets.DATABRICKS_TEST_TOKEN }}
   # DATABRICKS_TEST_ENDPOINT: ${{ secrets.DATABRICKS_TEST_ENDPOINT }}
 
+permissions:
+  contents: read
+
 jobs:
   gh_pages:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     defaults:
       run:
