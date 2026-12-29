@@ -28,13 +28,14 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
       with:
+          persist-credentials: false
           fetch-depth: 0 # needed to get tags
 
     - name: 'Get Previous tag'
       id: previoustag
-      uses: "WyriHaximus/github-action-get-previous-tag@v1"
+      uses: WyriHaximus/github-action-get-previous-tag@04e8485ecb6487243907e330d522ff60f02283ce # v1.4.0
       with:
         fallback: 0.0.1 # Optional fallback tag to use when no tag can be found
 
@@ -68,10 +69,10 @@ jobs:
     steps:
 
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
 
     - name: Setup git
-      uses: oleksiyrudenko/gha-git-credentials@v2.1.1
+      uses: oleksiyrudenko/gha-git-credentials@ac5b66bcf3873df4259c681d957d8c145980171f # v2.1.1
       with:
         token: '${{ secrets.GITHUB_TOKEN }}'
         name: github-actions[bot]
@@ -79,7 +80,7 @@ jobs:
 
     - name: Generate Release Information
       id: tag_version
-      uses: mathieudutour/github-tag-action@v6.1
+      uses: mathieudutour/github-tag-action@fcfbdceb3093f6d85a3b194740f8c6cec632f4e2 # v6.1
       # Use this to avoid overwriting existing tags
       with:
         dry_run: true
@@ -103,7 +104,9 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
+      with:
+        persist-credentials: false
 
     - name: Prep release body
       id: release_prep
@@ -115,7 +118,7 @@ jobs:
         echo 'EOF' >> $GITHUB_OUTPUT
 
     - name: Release
-      uses: ncipollo/release-action@v1
+      uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
       with:
         tag: ${{ needs.version_check.outputs.v_package }}
         name: ${{env.package_name}} v${{ needs.version_check.outputs.v_package }}
